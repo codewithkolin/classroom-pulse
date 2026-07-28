@@ -1,61 +1,8 @@
 import type {
   EmotionDistribution,
   EngagementSnapshot,
-  WeatherState,
-  WeatherType,
   SessionDNA,
 } from '../types/engagement';
-
-export function computeWeather(history: EngagementSnapshot[]): WeatherState {
-  if (history.length < 3) {
-    return { type: 'partly-cloudy', label: 'Calibrating...', description: 'Gathering classroom signals', intensity: 0.3 };
-  }
-
-  const recent = history.slice(-30);
-  const avgAttention = recent.reduce((s, h) => s + h.attention, 0) / recent.length;
-  const avgEnergy = recent.reduce((s, h) => s + h.energy, 0) / recent.length;
-  const avgConfusion = recent.reduce((s, h) => s + h.confusion, 0) / recent.length;
-  const speakingRatio = recent.filter((h) => h.isSpeaking).length / recent.length;
-
-  let type: WeatherType;
-  let label: string;
-  let description: string;
-  let intensity: number;
-
-  if (avgConfusion > 0.65 && avgEnergy < 0.4) {
-    type = 'fog';
-    label = 'Confusion Fog';
-    description = 'Collective puzzlement detected — consider re-explaining';
-    intensity = avgConfusion;
-  } else if (avgEnergy > 0.7 && speakingRatio > 0.5) {
-    type = 'storm';
-    label = 'Discussion Storm';
-    description = 'High-energy debate — ideas are colliding!';
-    intensity = avgEnergy;
-  } else if (avgAttention > 0.75 && avgEnergy > 0.6) {
-    type = 'aurora';
-    label = 'Aurora Flow';
-    description = 'Peak flow state — class is fully absorbed';
-    intensity = (avgAttention + avgEnergy) / 2;
-  } else if (avgAttention > 0.6 && avgConfusion < 0.3) {
-    type = 'sunny';
-    label = 'Clear Skies';
-    description = 'Strong focus with low confusion';
-    intensity = avgAttention;
-  } else if (avgAttention < 0.4 && avgEnergy < 0.3) {
-    type = 'drizzle';
-    label = 'Passive Drizzle';
-    description = 'Low activity — students may be drifting';
-    intensity = 1 - avgAttention;
-  } else {
-    type = 'partly-cloudy';
-    label = 'Partly Engaged';
-    description = 'Mixed signals — some tuning in, some tuning out';
-    intensity = 0.5;
-  }
-
-  return { type, label, description, intensity };
-}
 
 export function generateDNASignature(history: EngagementSnapshot[]): SessionDNA {
   const points = history.map((h, i) => ({

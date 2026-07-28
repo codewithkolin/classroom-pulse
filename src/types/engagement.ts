@@ -43,24 +43,6 @@ export interface EngagementSnapshot {
   focusScore: number;
 }
 
-export type WeatherType = 'sunny' | 'partly-cloudy' | 'fog' | 'storm' | 'drizzle' | 'aurora';
-
-export interface WeatherState {
-  type: WeatherType;
-  label: string;
-  description: string;
-  intensity: number;
-}
-
-export interface ConstellationNode {
-  id: number;
-  x: number;
-  y: number;
-  brightness: number;
-  pulse: number;
-  label: string;
-}
-
 export interface SessionDNA {
   points: { attention: number; energy: number; t: number }[];
   signature: string;
@@ -71,12 +53,6 @@ export interface SessionDNA {
   totalYawns: number;
   totalLookAways: number;
   avgFocusScore: number;
-}
-
-export interface ContagionLink {
-  from: number;
-  to: number;
-  strength: number;
 }
 
 export interface EmotionMetrics {

@@ -11,13 +11,13 @@ body_class: presentation
 
 # Classroom Pulse
 
-### The classroom is alive.
+### On-device AI that reads the room.
 
-An AI-powered engagement analyzer that treats the room as a living system — not a spreadsheet of scores.
+Emotion CNN · Behavior Signals · Confusion Radar · Session DNA
 
 **Browser-only · No server · No data leaves the device**
 
-React · TypeScript · Vite · MediaPipe · FaceExpressionNet CNN · Web Audio
+React · TypeScript · Vite · MediaPipe · FaceExpressionNet · Web Audio
 
 </div>
 
@@ -27,16 +27,15 @@ React · TypeScript · Vite · MediaPipe · FaceExpressionNet CNN · Web Audio
 
 # The Problem
 
-Most “engagement analyzers” reduce a classroom to **percentage bars and attendance scores**.
+Most engagement tools reduce a classroom to **percentage bars and attendance scores**.
 
 That framing:
 
 - Grades individuals instead of reading the *room*
-- Feels clinical, not pedagogical
 - Rarely helps a teacher decide *what to do next*
 - Often requires uploading video to a cloud server
 
-**Question for the class:** If the room feels confused, should the tool show a number — or a signal you can act on?
+**Question:** If the room feels confused, should the tool show a number — or a signal you can act on?
 
 </div>
 
@@ -46,14 +45,14 @@ That framing:
 
 # The Solution
 
-**Classroom Pulse** models the classroom as a living organism:
+**Classroom Pulse** fuses multimodal, on-device AI into four clear surfaces:
 
-| Metaphor | Meaning |
-|----------|---------|
-| **Pulse** | Live heartbeat of attention + energy |
-| **Weather** | Instant climate of the room |
-| **Constellation** | Learners as stars; energy as links |
-| **DNA** | Unique fingerprint of each session |
+| Feature | Meaning |
+|---------|---------|
+| **Emotion Engine** | 7-class CNN facial emotions |
+| **Behavior Signals** | Blinks, yawns, look-aways, focus |
+| **Confusion Radar** | When collective puzzlement rises |
+| **Session DNA** | Unique fingerprint of each lecture |
 
 **Privacy by design**
 
@@ -71,52 +70,11 @@ That framing:
 
 | Feature | What you see | Why it matters |
 |---------|--------------|----------------|
-| **Class Pulse** | EKG-style waveform | Heartbeat of the room, not a grade |
-| **Cognitive Weather** | Fog / Storm / Aurora / Sunny… | Teachers *feel* climate instantly |
 | **Emotion Engine** | 7-emotion bars (CNN) | Real trained model, not only rules |
-| **Attention Constellation** | Stars + contagion lines | Social energy dynamics |
+| **Behavior Signals** | Blinks, yawns, look-aways | Focus and fatigue cues |
 | **Confusion Radar** | Sonar-style history | When the *whole class* is lost |
 | **Session DNA** | Double-helix + signature | Every lecture has a genetic ID |
-| **Behavior Signals** | Blinks, yawns, look-aways | Focus cues from landmarks |
-
-</div>
-
-<div class="page-break"></div>
-
-<div class="slide">
-
-# System Architecture
-
-```
-  Camera (getUserMedia)          Microphone
-           │                          │
-           ▼                          ▼
-   ┌───────────────┐          ┌───────────────┐
-   │ MediaPipe     │          │ Web Audio API │
-   │ Face          │          │ AnalyserNode  │
-   │ Landmarker    │          │ Speech band   │
-   │ 468 points    │          │ 300–3400 Hz   │
-   └───────┬───────┘          └───────┬───────┘
-           │                          │
-           │    ┌───────────────┐     │
-           │    │ FaceExpression│     │
-           │    │ Net (CNN)     │     │
-           │    │ 7 emotions    │     │
-           │    └───────┬───────┘     │
-           │            │             │
-           └─────┬──────┴──────┬──────┘
-                 ▼             ▼
-        useEngagementEngine (every 250 ms)
-                 │
-                 ▼
-   Attention · Energy · Confusion · Weather · DNA
-                 │
-                 ▼
-            Live Dashboard
-```
-
-**Orchestrator:** `LiveDashboard.tsx`  
-**Fusion:** `useEngagementEngine.ts`
+| **Live Feed** | Camera + attention/energy/audio | Ground-truth view of sensing |
 
 </div>
 
@@ -126,23 +84,13 @@ That framing:
 
 # How the AI Works
 
-### 1. FaceExpressionNet (CNN)
-- Depthwise separable convolutions + dense blocks
-- ~310 KB weights in `public/models/`
-- Outputs: neutral, happy, sad, angry, fearful, disgusted, surprised
-- Runs ~2 fps so the UI stays smooth
+1. **MediaPipe Face Landmarker** — 468 landmarks → gaze, energy, EAR blinks, MAR yawns, look-aways
+2. **FaceExpressionNet (CNN)** — 7 emotion probabilities (~2 fps, ~310 KB model)
+3. **Web Audio** — speech-band energy (300–3400 Hz) for voice activity
+4. **Fusion engine** — every 250 ms → `EngagementSnapshot` history
+5. **End Session** → Session DNA signature from the full timeline
 
-### 2. MediaPipe Face Landmarker
-- 468-point mesh, up to 8 faces
-- Gaze, movement energy, blink/yawn (EAR / MAR)
-
-### 3. Web Audio
-- Speech-band energy → voice activity → “Discussion Storm”
-
-### 4. Fusion (every 250 ms)
-- **Attention** = gaze + CNN happy/surprised − look-away penalty  
-- **Energy** = movement + speech + CNN boost  
-- **Confusion** = CNN emotions preferred; brow/tilt heuristic fallback  
+Confusion prefers CNN (`fearful/angry/disgusted/sad`); falls back to landmark heuristics if needed.
 
 </div>
 
@@ -150,17 +98,16 @@ That framing:
 
 <div class="slide">
 
-# Live Demo Script
+# Demo Script (2–3 minutes)
 
-1. **Begin Session** — grant camera + mic; wait for Vision Ready / CNN Ready  
-2. **Smile** → Emotion Engine → `happy` · weather → Clear Skies / Sunny  
-3. **Look puzzled** → `fearful` / `sad` · Confusion Radar spikes · Fog  
-4. **Talk and move** → Discussion Storm · constellation links light up  
-5. **End Session** → Session DNA helix + signature (`CP-……`)
+1. Click **Begin Session** → allow camera + mic
+2. Wait for **Vision Ready** and **CNN Ready**
+3. **Smile** → Emotion Engine shows `happy`
+4. **Look puzzled** → Confusion Radar spikes
+5. **Blink / yawn / look away** → Behavior counters update
+6. **End Session** → Session DNA helix + signature
 
-**Classroom tip:** Point the webcam at the audience, or use a USB camera facing the class.
-
-Chrome recommended · `npm run dev` → `http://localhost:5173`
+Tip: good lighting, face the camera, use Chrome.
 
 </div>
 
@@ -170,15 +117,11 @@ Chrome recommended · `npm run dev` → `http://localhost:5173`
 
 # Viva Talking Points
 
-1. **Why CNN over heuristics?** Brow-tilt rules are brittle. A CNN learns emotion features from labeled faces.
-
-2. **Why depthwise separable convolutions?** Fewer parameters → ~310 KB model that runs on a laptop in-browser.
-
-3. **Multi-model fusion:** MediaPipe for gaze/energy/behavior; FaceExpressionNet for emotions — each model does what it does best.
-
-4. **Honest limits:** Lighting and glasses matter; emotions are probabilities; we show class signals, not per-student grades.
-
-5. **Before vs after:** Heuristic `estimateConfusion()` vs CNN `emotionToConfusion()` in `engagementMetrics.ts`.
+1. **Why CNN over heuristics?** Trained features generalize better than brow-tilt formulas alone.
+2. **Why depthwise separable convs?** Small model (~310 KB) fits in-browser demos.
+3. **Multi-model fusion:** MediaPipe for geometry/behavior; CNN for emotion; audio for speech energy.
+4. **Honest limits:** lighting, glasses, probabilistic emotions, class-level (not per-student grades).
+5. **Privacy:** no video upload; inference stays on device.
 
 </div>
 
@@ -186,13 +129,7 @@ Chrome recommended · `npm run dev` → `http://localhost:5173`
 
 <div class="slide">
 
-# Stack & How to Run
-
-**Stack**
-- React 19 + TypeScript + Vite
-- `@mediapipe/tasks-vision` · `@vladmandic/face-api`
-- Canvas 2D + Framer Motion
-- No backend · No database · No auth
+# Run It
 
 ```bash
 cd classroom-pulse
@@ -200,12 +137,10 @@ npm install
 npm run dev
 ```
 
-**Key files**
-- `src/components/LiveDashboard.tsx` — session UI
-- `src/hooks/useEngagementEngine.ts` — fusion
-- `src/hooks/useEmotionAnalysis.ts` — CNN
-- `src/utils/engagementMetrics.ts` — weather, DNA, emotion mapping
+Open `http://localhost:5173` (or the port Vite prints).
 
-*Thank you — questions welcome.*
+**Docs:** `docs/Classroom-Pulse-Project-Report.md` · this presentation
+
+**License:** MIT — free for college project use.
 
 </div>

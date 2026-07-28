@@ -1,9 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CameraFeed } from './CameraFeed';
-import { PulseMonitor } from './PulseMonitor';
-import { CognitiveWeather } from './CognitiveWeather';
-import { ConstellationMap } from './ConstellationMap';
 import { ConfusionRadar } from './ConfusionRadar';
 import { EngagementDNA } from './EngagementDNA';
 import { BehaviorSignalsPanel } from './BehaviorSignalsPanel';
@@ -26,19 +23,11 @@ export function LiveDashboard() {
   const { metrics: emotionMetrics, error: emotionError } = useEmotionAnalysis(videoRef, active);
   const {
     history,
-    weather,
-    constellation,
-    contagionLinks,
     sessionDNA,
     currentPulse,
-    pulseWave,
     endSession,
     resetSession,
   } = useEngagementEngine(faceMetrics, audioMetrics, emotionMetrics, active);
-
-  const pulseValue = currentPulse
-    ? (currentPulse.attention + currentPulse.energy) / 2
-    : 0;
 
   const emotionSource =
     emotionMetrics.source === 'cnn'
@@ -72,18 +61,14 @@ export function LiveDashboard() {
               <div className="intro-badge">AI · Computer Vision · Audio Intelligence</div>
               <h1>Classroom Pulse</h1>
               <p className="intro-tagline">
-                The classroom is alive. We don&apos;t score students — we read the room&apos;s
-                <em> cognitive weather</em>, track its <em>heartbeat</em>, and fingerprint each
-                session&apos;s unique <em>DNA</em>.
+                On-device AI that reads the room — CNN emotions, blink/yawn/look-away behavior,
+                confusion radar, and a unique <em>Session DNA</em> fingerprint when class ends.
               </p>
               <div className="intro-features">
-                <div>💓 Class Pulse — live engagement waveform</div>
-                <div>🌤️ Cognitive Weather — metaphorical climate map</div>
-                <div>✨ Attention Constellation — learner energy graph</div>
-                <div>📡 Confusion Radar — collective puzzlement detector</div>
-                <div>🧬 Session DNA — unique class fingerprint</div>
                 <div>🧠 Emotion Engine — CNN facial expression recognition</div>
                 <div>🛰️ Behavior Signals — blinks, yawns, and look-away tracking</div>
+                <div>📡 Confusion Radar — collective puzzlement detector</div>
+                <div>🧬 Session DNA — unique class fingerprint</div>
               </div>
               <button className="btn-primary" onClick={handleStart}>
                 Begin Session
@@ -134,15 +119,6 @@ export function LiveDashboard() {
       )}
 
       <main className="grid">
-        <div className="grid-row-top">
-          <PulseMonitor
-            wave={pulseWave}
-            currentValue={pulseValue}
-            active={active}
-          />
-          <CognitiveWeather weather={weather} />
-        </div>
-
         <div className="grid-row-behavior">
           <BehaviorSignalsPanel behavior={faceMetrics.behavior} active={active} />
         </div>
@@ -158,7 +134,6 @@ export function LiveDashboard() {
         </div>
 
         <div className="grid-row-mid">
-          <ConstellationMap nodes={constellation} links={contagionLinks} />
           <ConfusionRadar
             history={history}
             currentConfusion={currentPulse?.confusion ?? 0}
