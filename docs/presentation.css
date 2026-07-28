@@ -1,0 +1,85 @@
+body.presentation {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12.5pt;
+  line-height: 1.45;
+  color: #1a1a1a;
+}
+
+.slide {
+  min-height: 220mm;
+}
+
+.title-slide {
+  text-align: center;
+  padding-top: 55mm;
+}
+
+.title-slide h1 {
+  font-size: 32pt;
+  margin-bottom: 8pt;
+  letter-spacing: -0.02em;
+}
+
+.title-slide h3 {
+  font-size: 16pt;
+  font-weight: 400;
+  color: #444;
+  margin-top: 0;
+}
+
+.page-break {
+  page-break-after: always;
+  break-after: page;
+}
+
+h1 {
+  font-size: 22pt;
+  border-bottom: 2px solid #222;
+  padding-bottom: 6pt;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 13pt;
+  margin-bottom: 4pt;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12pt 0;
+  font-size: 11pt;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 6pt 8pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+pre, code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 9.5pt;
+}
+
+pre {
+  background: #f6f6f6;
+  padding: 10pt;
+  border-radius: 4pt;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+ul, ol {
+  margin: 8pt 0;
+  padding-left: 22pt;
+}
+
+li {
+  margin: 4pt 0;
+}
